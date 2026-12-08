@@ -1,0 +1,163 @@
+<!doctype html>
+<!--
+  Speaker card template, 1200 x 1200 px. Do not render by hand: run
+    python3 cards/build.py
+  which reads cards/speakers.json, renders every card and checks the layout.
+  To preview in a browser, open this file with URL params:
+    ?photo=nico-martin.jpg&name=Nico%20Martin&role=Open%20Source%20ML%20Engineer&affiliation=Hugging%20Face&badge=Keynote%20speaker
+  Params: photo, name, role, affiliation, badge, talk, date, venue
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+      @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0100-02AF, U+1E00-1EFF; }
+      @font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Inter"; src: url("fonts/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0100-02AF, U+1E00-1EFF; }
+      @font-face { font-family: "JBMono"; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+      @font-face { font-family: "JBMono"; src: url("fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 800; unicode-range: U+0100-02AF, U+1E00-1EFF; }
+
+      :root { --red: #e63b2e; --red-dark: #c42d21; --yellow: #ffc23d; --cream: #fbf6ef; --ink: #1b1a1f; --muted: #5c5866; --green: #1d9a48; }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 1200px; overflow: hidden; }
+      .card { position: relative; width: 1200px; height: 1200px; overflow: hidden; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; color: var(--ink); background: var(--cream); }
+      .v, .v > * { position: absolute; }
+      h1, .event { font-family: "Bricolage", sans-serif; font-weight: 700; letter-spacing: -.03em; }
+      .mono { font-family: "JBMono", monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+      .photo { border-radius: 50%; background: #fff center / cover; }
+      .role:empty, .affiliation:empty, .talk:empty { display: none; }
+      .v { inset: 0; }
+
+      /* Skyline on top with the speaker, cream below with the conference info */
+      .bg, .shade { left: 0; top: 0; width: 1200px; height: 900px; }
+      .bg { background: url("assets/hh-skyline.jpg") 70% 45% / cover; }
+      .shade { background: linear-gradient(90deg, rgba(110, 12, 4, 0) 35%, rgba(110, 12, 4, .5) 62%, rgba(110, 12, 4, .5) 100%), linear-gradient(180deg, rgba(120, 15, 5, .45) 0%, rgba(120, 15, 5, 0) 45%); }
+      .logo { right: 64px; top: 52px; width: 200px; }
+      .photo { left: 70px; top: 190px; width: 520px; height: 520px; border: 12px solid #fff; box-shadow: 0 24px 60px rgba(60, 5, 0, .35); z-index: 2; }
+      .who { display: flex; flex-direction: column; justify-content: center; left: 640px; right: 56px; top: 236px; height: 410px; color: #fff; text-shadow: 0 2px 6px rgba(90, 10, 5, .45), 0 4px 28px rgba(90, 10, 5, .6); }
+      .who h1 { font-size: 84px; line-height: 1; }
+      .who .role { margin-top: 22px; font-size: 38px; font-weight: 600; line-height: 1.2; }
+      .who .affiliation { margin-top: 8px; font-size: 38px; font-weight: 700; line-height: 1.2; color: var(--yellow); }
+      .who .talk { margin-top: 18px; font-size: 36px; font-weight: 500; line-height: 1.2; }
+      .swoosh { left: 0; top: 560px; width: 1200px; height: 640px; }
+      .pizza { right: -310px; bottom: -310px; width: 580px; height: 580px; border-radius: 50%; background: url("assets/pizza-base.png") -235px -72px / 900px auto; }
+      .basil.b1 { right: 26px; bottom: 150px; width: 120px; transform: rotate(8deg); }
+      .basil.b2 { right: 205px; bottom: 22px; width: 78px; transform: rotate(-105deg); }
+      .conf { left: 80px; top: 896px; }
+      .badge { left: 80px; top: 72px; padding: 12px 28px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-size: 34px; font-weight: 700; white-space: nowrap; }
+      .conf .event { font-size: 76px; line-height: 1; color: var(--red); white-space: nowrap; }
+      .conf .row { margin-top: 34px; display: flex; align-items: center; gap: 44px; font-family: "Bricolage", sans-serif; font-weight: 700; font-size: 54px; letter-spacing: -.02em; white-space: nowrap; }
+      .conf .item { display: flex; align-items: center; gap: 14px; line-height: 1; }
+      .conf svg { width: 58px; height: 58px; fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="card">
+      <div class="v">
+        <div class="bg"></div>
+        <div class="shade"></div>
+        <svg class="swoosh" viewBox="0 0 1200 640" preserveAspectRatio="none">
+          <path d="M0 190 C 300 280 520 250 760 150 C 940 76 1090 40 1200 60 L1200 640 L0 640 Z" fill="#fff" />
+          <path d="M0 232 C 300 322 520 292 760 192 C 940 118 1090 82 1200 102 L1200 640 L0 640 Z" fill="#e63b2e" />
+          <path d="M0 262 C 300 352 520 322 760 222 C 940 148 1090 112 1200 132 L1200 640 L0 640 Z" fill="#fbf6ef" />
+        </svg>
+        <!-- Original 2023 artwork: pizza base with mozzarella, basil leaves -->
+        <div class="pizza"></div>
+        <img class="basil b1" src="assets/basil.svg" />
+        <img class="basil b2" src="assets/basil.svg" />
+        <img class="logo" src="../logos/pythonpizzalogo.png" />
+        <div class="badge" data-f="badge"></div>
+        <div class="photo" data-f="photo"></div>
+        <div class="who">
+          <h1 data-f="name"></h1>
+          <div class="role" data-f="role"></div>
+          <div class="affiliation" data-f="affiliation"></div>
+          <div class="talk" data-f="talk"></div>
+        </div>
+        <div class="conf">
+          <div class="event">Hamburg Python Pizza</div>
+          <div class="row">
+            <div class="item"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg><span data-f="date"></span></div>
+            <div class="item"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.800 7 12 7 12z" /><circle cx="12" cy="10" r="2.6" /></svg><span data-f="venue"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // All content comes from URL params, filled in by cards/build.py from cards/speakers.json.
+      // The defaults below are only for previewing the file directly in a browser.
+      const p = new URLSearchParams(location.search);
+      const fields = {
+        date: p.get("date") || "27 Feb 2027",
+        venue: p.get("venue") || "KLU Hamburg",
+        badge: p.get("badge") || "Speaker",
+        name: p.get("name") || "Speaker Name",
+        role: p.get("role") || "",
+        affiliation: p.get("affiliation") || "",
+        talk: p.get("talk") || "",
+      };
+      const photoUrl = "photos/" + (p.get("photo") || "nico-martin.jpg");
+      document.querySelectorAll("[data-f]").forEach((el) => {
+        const f = el.dataset.f;
+        if (f === "photo") el.style.backgroundImage = `url("${photoUrl}")`;
+        else el.textContent = fields[f];
+      });
+
+      const who = document.querySelector(".who");
+      const h1 = who.querySelector("h1");
+      const photo = new Image();
+      const photoLoaded = new Promise((done) => {
+        photo.onload = () => done(true);
+        photo.onerror = () => done(false);
+        photo.src = photoUrl;
+      });
+
+      Promise.all([photoLoaded, document.fonts.ready]).then(([photoOk]) => {
+        // Shrink long names until name, role, affiliation and talk fit next to the photo
+        let size = 84;
+        while ((who.scrollHeight > who.clientHeight || h1.scrollWidth > who.clientWidth) && size > 44) h1.style.fontSize = --size + "px";
+
+        // Layout metrics, read by cards/build.py (see CHECKS there)
+        const swoosh = document.querySelector(".swoosh");
+        const top = swoosh.querySelector("path");
+        const waveTop = swoosh.getBoundingClientRect().top;
+        const ys = [];
+        for (let l = 0, n = top.getTotalLength(); l < n; l += 0.5) {
+          const pt = top.getPointAtLength(l);
+          if (ys[Math.round(pt.x)] === undefined) ys[Math.round(pt.x)] = pt.y;
+          if (pt.x >= 1199.5) break;
+        }
+        const waveY = (x) => waveTop + ys[Math.max(0, Math.min(1200, Math.round(x)))];
+        let waveClearance = Infinity;
+        const lineCount = {};
+        who.querySelectorAll("h1, .role, .affiliation, .talk").forEach((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const tops = new Set();
+          for (const r of range.getClientRects()) {
+            tops.add(Math.round(r.top));
+            waveClearance = Math.min(waveClearance, waveY(r.left) - r.bottom, waveY(r.right) - r.bottom);
+          }
+          lineCount[el.className || "name"] = tops.size;
+        });
+        const metrics = {
+          fontsOk: ["700 70px Bricolage", "600 36px Inter"].every((f) => document.fonts.check(f)),
+          photoOk,
+          photoWidth: photo.naturalWidth,
+          photoHeight: photo.naturalHeight,
+          nameSize: size,
+          textOverflows: who.scrollHeight > who.clientHeight || h1.scrollWidth > who.clientWidth,
+          talkLines: lineCount.talk || 0,
+          waveClearance: Math.round(waveClearance),
+        };
+        const out = document.createElement("script");
+        out.type = "application/json";
+        out.id = "metrics";
+        out.textContent = JSON.stringify(metrics);
+        document.body.appendChild(out);
+      });
+    </script>
+  </body>
+</html>

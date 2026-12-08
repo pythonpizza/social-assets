@@ -1,0 +1,99 @@
+{
+  "event": {
+    "year": "2027",
+    "date": "27 Feb 2027",
+    "venue": "KLU Hamburg"
+  },
+  "cases": [
+    {
+      "id": "keynote-short-name",
+      "speaker": {
+        "photo": "../tests/placeholder.jpg",
+        "name": "Jane Doe",
+        "role": "Staff Engineer",
+        "affiliation": "ACME",
+        "badge": "Keynote speaker"
+      }
+    },
+    {
+      "id": "keynote-long-name",
+      "speaker": {
+        "photo": "../tests/placeholder.jpg",
+        "name": "Dr. Maximiliane Wolfeschlegelstein",
+        "role": "Head of Machine Learning Platform",
+        "affiliation": "Institute for Applied Examples in Europe",
+        "badge": "Keynote speaker"
+      }
+    },
+    {
+      "id": "speaker-with-talk",
+      "speaker": {
+        "photo": "../tests/placeholder.jpg",
+        "name": "Jane Doe",
+        "affiliation": "ACME",
+        "badge": "Speaker",
+        "talk": "Turning a Python Bottleneck into a Rust Module"
+      }
+    },
+    {
+      "id": "speaker-name-only",
+      "speaker": {
+        "photo": "../tests/placeholder.jpg",
+        "name": "Jane Doe"
+      }
+    },
+    {
+      "id": "bad-talk-too-long",
+      "expect_fail": [
+        "name-size",
+        "talk-lines",
+        "text-fits",
+        "wave-clearance"
+      ],
+      "speaker": {
+        "photo": "../tests/placeholder.jpg",
+        "name": "Jane Doe",
+        "affiliation": "ACME",
+        "badge": "Speaker",
+        "talk": "Turning a Python Bottleneck into a Rust Module, and everything we learned about profiling, packaging, releasing and maintaining it along the way over three years"
+      }
+    },
+    {
+      "id": "bad-photo-not-square",
+      "expect_fail": [
+        "photo-square"
+      ],
+      "speaker": {
+        "photo": "../tests/placeholder-wide.jpg",
+        "name": "Jane Doe",
+        "affiliation": "ACME",
+        "badge": "Speaker"
+      }
+    },
+    {
+      "id": "bad-photo-too-small",
+      "expect_fail": [
+        "photo-size"
+      ],
+      "speaker": {
+        "photo": "../tests/placeholder-small.jpg",
+        "name": "Jane Doe",
+        "affiliation": "ACME",
+        "badge": "Speaker"
+      }
+    },
+    {
+      "id": "bad-badge-and-missing-photo",
+      "expect_fail": [
+        "badge",
+        "photo-loads",
+        "photo-size"
+      ],
+      "speaker": {
+        "photo": "../tests/does-not-exist.jpg",
+        "name": "Jane Doe",
+        "badge": "Guest star"
+      }
+    }
+  ]
+}

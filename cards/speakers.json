@@ -1,0 +1,23 @@
+{
+  "event": {
+    "year": "2027",
+    "date": "27 Feb 2027",
+    "venue": "KLU Hamburg"
+  },
+  "speakers": [
+    {
+      "photo": "paula-gonzalez-avalos.jpg",
+      "name": "Dr. Paula González Avalos",
+      "role": "Head of AI Academy",
+      "affiliation": "appliedAI Institute for Europe",
+      "badge": "Keynote speaker"
+    },
+    {
+      "photo": "nico-martin.jpg",
+      "name": "Nico Martin",
+      "role": "Open Source ML Engineer",
+      "affiliation": "🤗 Hugging Face",
+      "badge": "Keynote speaker"
+    }
+  ]
+}
